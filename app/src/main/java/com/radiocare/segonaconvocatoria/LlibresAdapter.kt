@@ -5,7 +5,9 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 
 // Adapter per RecyclerView
-class LlibresAdapter : RecyclerView.Adapter<LlibreViewHolder>() {
+class LlibresAdapter(
+    private val onLlibreClick: (Llibre) -> Unit
+) : RecyclerView.Adapter<LlibreViewHolder>() {
 
     private var llibres = listOf<Llibre>()
 

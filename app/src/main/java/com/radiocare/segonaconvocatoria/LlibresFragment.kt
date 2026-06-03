@@ -16,7 +16,18 @@ class LlibresFragment : Fragment() {
     private lateinit var recyclerView: RecyclerView
     private lateinit var chipGroup: ChipGroup
     private lateinit var toolbar: Toolbar
-    private lateinit var adapter: LlibresAdapter
+    private val adapter = LlibresAdapter { llibre ->
+        val bundle = Bundle().apply {
+            putInt("llibre_id", llibre.id)
+        }
+        val fragment = EditarLlibreFragment()
+        fragment.arguments = bundle
+
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, fragment)
+            .addToBackStack(null)
+            .commit()
+    }
     private var genereSeleccionat: Genere? = null
 
     override fun onCreateView(
@@ -31,16 +42,19 @@ class LlibresFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         toolbar = view.findViewById(R.id.toolbar)
-        recyclerView = view.findViewById(R.id.recyclerview)
-        chipGroup = view.findViewById(R.id.chipgroup)
+        recyclerView = view.findViewById(R.id.recyclerView)
+        chipGroup = view.findViewById(R.id.chipGroup)
 
         setupRecyclerView()
         setupChips()
         setupToolbarBehavior()
+
+        actualitzarLlibres()
     }
 
     private fun setupRecyclerView() {
-        //TODO: fer el setup del recycler view
+        recyclerView.layoutManager = LinearLayoutManager(requireContext())
+        recyclerView.adapter = adapter
     }
 
     private fun setupChips() {
@@ -83,17 +97,13 @@ class LlibresFragment : Fragment() {
     }
 
     private fun actualitzarLlibres() {
-        if (this::adapter.isInitialized) {
-
-
-            val llibresFiltrats = if (genereSeleccionat != null) {
-                LlibresRepository.llibres.filter {
-                    it.genere::class == genereSeleccionat!!::class
-                }
-            } else {
-                LlibresRepository.llibres
+        val llibresFiltrats = if (genereSeleccionat != null) {
+            LlibresRepository.llibres.filter {
+                it.genere::class == genereSeleccionat!!::class
             }
-            adapter.setLlibres(llibresFiltrats)
+        } else {
+            LlibresRepository.llibres
         }
+        adapter.setLlibres(llibresFiltrats)
     }
 }
