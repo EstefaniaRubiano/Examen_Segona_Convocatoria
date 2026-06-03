@@ -20,6 +20,7 @@ class LlibreViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         tvAutor.text = llibre.autor
         tvGenere.text = llibre.genere.nom
         tvAny.inputType = llibre.any
+        tvEstat.text = llibre.estat.nom
 
         val color = when (llibre.estat) {
             is Estat.PerLlegir -> "#FF9800".toColorInt()
